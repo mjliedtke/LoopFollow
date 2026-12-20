@@ -68,8 +68,11 @@ enum BGAnnouncement {
         voiceLanguageMap[appLanguage, default: "en-US"]
     }
 
-    /// A change of this many mg/dL or less is spoken as stable.
-    static let negligibleChange = 3
+    /// A change of this many mg/dL or less is spoken as stable. Zero, so every
+    /// real change is announced with its size; only an unchanged reading is
+    /// "stable", since "up 0" would be nonsense. The smallest change, 1 mg/dL,
+    /// still reads as 0.1 in mmol/L because the difference is converted whole.
+    static let negligibleChange = 0
 
     /// The announcement for `current` after `previous` (mg/dL), with values in the
     /// display unit and a period as the decimal mark, which every voice reads as one.

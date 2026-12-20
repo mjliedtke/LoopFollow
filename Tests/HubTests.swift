@@ -815,10 +815,18 @@ struct HubTelemetryTests {
 struct BGAnnouncementTests {
     private let swedish = Locale(identifier: "sv_SE")
 
-    @Test("a small change is spoken as stable")
+    @Test("an unchanged reading is spoken as stable")
     func stable() {
-        #expect(BGAnnouncement.text(current: 153, previous: 151, language: "sv", mmol: true, locale: swedish)
+        #expect(BGAnnouncement.text(current: 153, previous: 153, language: "sv", mmol: true, locale: swedish)
             == "Blodsockret är 8.5 och det är stabilt")
+    }
+
+    @Test("even the smallest change is spoken with its size, never as zero")
+    func smallChange() {
+        #expect(BGAnnouncement.text(current: 102, previous: 100, language: "en", mmol: false, locale: swedish)
+            == "Glucose is 102 and it is up 2")
+        #expect(BGAnnouncement.text(current: 153, previous: 152, language: "sv", mmol: true, locale: swedish)
+            == "Blodsockret är 8.5 och det har ökat med 0.1")
     }
 
     @Test("a rise and a fall are spoken with their size in the display unit")
