@@ -602,13 +602,17 @@ struct HubNotificationPermissionTests {
 }
 
 struct HubAlarmTypeTests {
-    @Test("the hub's API 1 checks every alarm type this app has")
+    @Test("the hub's API 1 checks every alarm type this app has except the custom battery age")
     func parity() {
-        #expect(HubClient.hubAlarmTypes[1] == Set(AlarmType.allCases))
+        // Pump Battery Age is a custom alarm a hub does not know, so the phone checks it.
+        let checkedOnPhone: Set<AlarmType> = [.batteryAge]
+        #expect(HubClient.hubAlarmTypes[1] == Set(AlarmType.allCases).subtracting(checkedOnPhone))
         for type in AlarmType.allCases {
-            #expect(HubClient.hubChecks(type, api: 1))
-            #expect(HubClient.hubChecks(type, api: 3))
+            #expect(HubClient.hubChecks(type, api: 1) == !checkedOnPhone.contains(type))
+            #expect(HubClient.hubChecks(type, api: 3) == !checkedOnPhone.contains(type))
         }
+        let battery = Alarm(type: .batteryAge)
+        #expect(HubClient.alarmsCheckedHere([battery, Alarm(type: .low)], hubAPI: 1).map(\.id) == [battery.id])
     }
 
     @Test("without a known hub API the app checks every alarm itself")

@@ -90,6 +90,16 @@ class AlarmManager {
                     Observable.shared.currentAlarmTitleOverride.value = nil
                 }
             }
+            // While a hub with a known API sounds an alarm, the alarms checked here (types
+            // it does not check) wait. One firing now would take the current-alarm slot,
+            // the hub would adopt its alarm again on its next status, and the two would
+            // trade places every minute, with a Snooze landing on whichever was current —
+            // the hub's alarm too. With an unknown API this app checks every alarm itself.
+            if HubClient.shared.hubInfo.value?.api != nil,
+               let current = Observable.shared.currentAlarm.value, HubClient.shared.isAdopted(current)
+            {
+                return
+            }
             if alarms.isEmpty { return }
         }
 
