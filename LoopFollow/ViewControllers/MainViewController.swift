@@ -110,6 +110,8 @@ class MainViewController: UIViewController, UNUserNotificationCenterDelegate {
     var latestBasal = ""
     var latestPumpVolume: Double?
     var latestPumpBatteryDate: Date?
+    /// The OrangeLink's battery in percent and when it was downloaded; nil when Loop reports none.
+    var latestRadioBattery: (level: Double, downloadedAt: TimeInterval)?
     var latestIOB: InsulinMetric?
     var lastOverrideStartTime: TimeInterval = 0
     var lastOverrideEndTime: TimeInterval = 0

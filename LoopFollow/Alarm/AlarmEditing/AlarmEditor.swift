@@ -79,6 +79,7 @@ struct AlarmEditor: View {
         case .batteryAge: BatteryAgeAlarmEditor(alarm: $alarm)
         case .pump: PumpVolumeAlarmEditor(alarm: $alarm)
         case .pumpBattery: PumpBatteryAlarmEditor(alarm: $alarm)
+        case .radioBattery: RadioBatteryAlarmEditor(alarm: $alarm)
         case .iob: IOBAlarmEditor(alarm: $alarm)
         case .battery: PhoneBatteryAlarmEditor(alarm: $alarm)
         case .batteryDrop: BatteryDropAlarmEditor(alarm: $alarm)

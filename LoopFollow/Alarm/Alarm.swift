@@ -347,7 +347,7 @@ struct Alarm: Identifiable, Codable, Equatable {
         case .pump:
             soundFile = .marimbaDescend
             threshold = 20
-        case .pumpBattery:
+        case .pumpBattery, .radioBattery:
             soundFile = .machineCharge
             threshold = 20
         case .battery:
@@ -404,7 +404,7 @@ extension AlarmType {
             return .glucose
         case .iob, .cob, .missedBolus, .futureCarbs, .recBolus:
             return .insulin
-        case .battery, .batteryDrop, .pump, .pumpBattery, .pumpChange,
+        case .battery, .batteryDrop, .pump, .pumpBattery, .radioBattery, .pumpChange,
              .batteryAge, .sensorChange, .notLooping, .buildExpire, .dbSize:
             return .device
         case .overrideStart, .overrideEnd, .tempTargetStart, .tempTargetEnd:
@@ -428,6 +428,7 @@ extension AlarmType {
         case .batteryDrop: return "battery.100.bolt"
         case .pump: return "drop"
         case .pumpBattery: return "powermeter"
+        case .radioBattery: return "antenna.radiowaves.left.and.right"
         case .batteryAge: return "battery.50"
         case .pumpChange: return "arrow.triangle.2.circlepath"
         case .sensorChange: return "sensor.tag.radiowaves.forward"
@@ -458,6 +459,7 @@ extension AlarmType {
         case .batteryDrop: return "Battery drops quickly."
         case .pump: return "Reservoir level low."
         case .pumpBattery: return "Pump battery low."
+        case .radioBattery: return "OrangeLink battery low."
         case .batteryAge: return "Pump battery change due."
         case .pumpChange: return "Pump change due."
         case .sensorChange: return "Sensor change due."

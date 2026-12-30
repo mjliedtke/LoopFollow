@@ -31,6 +31,8 @@ struct DeviceStatusHistorySample: Codable, Equatable {
     var tdd: Double?
     var reservoir: Double?
     var pumpBattery: Double?
+    /// Loop: the OrangeLink's battery.
+    var radioBattery: Double?
     var uploaderBattery: Double?
     /// Loop's active override, as reported in the record.
     var loopOverride: LoopOverride?
@@ -74,6 +76,7 @@ enum DeviceStatusHistoryParser {
                 sample.eventualBG = number(values.last)
             }
             sample.recommendedBolus = number(loop["recommendedBolus"])
+            sample.radioBattery = number((loop["testingDetails"] as? [String: Any])?["radioBattery"])
             if let override = record["override"] as? [String: Any],
                override["active"] as? Bool == true,
                let range = override["currentCorrectionRange"] as? [String: Any],

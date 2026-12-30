@@ -32,6 +32,13 @@ extension MainViewController {
         Storage.shared.lastIOB.value = latestIOB?.value
         Storage.shared.lastCOB.value = latestCOB?.value
 
+        // Loop leaves the OrangeLink battery out when it has no recent reading; the row and
+        // the alarm then have no value. 0 is a real reading.
+        if let radioBattery = (lastLoopRecord["testingDetails"] as? [String: AnyObject])?["radioBattery"] as? Double {
+            infoManager.updateInfoData(type: .radioBattery, value: String(format: "%.0f", radioBattery) + "%", numericValue: radioBattery)
+            latestRadioBattery = (radioBattery, Date().timeIntervalSince1970)
+        }
+
         if let failureReason = lastLoopRecord["failureReason"], !(failureReason is NSNull) {
             Observable.shared.loopStatusText.value = "X"
             latestLoopStatusString = "X"

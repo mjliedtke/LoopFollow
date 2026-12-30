@@ -225,6 +225,8 @@ struct AlarmSelectionRow: View {
             return "Pump Insulin Alert"
         case .pumpBattery:
             return "Pump Battery Alert"
+        case .radioBattery:
+            return "OrangeLink Battery Alert"
         case .battery:
             return "Low Battery"
         case .batteryDrop:

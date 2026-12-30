@@ -30,6 +30,8 @@ extension MainViewController {
             let bolusEntries = self.bolusData.map { BolusEntry(units: $0.value, date: Date(timeIntervalSince1970: $0.date)) }
             let latestBattery = Observable.shared.deviceBatteryLevel.value
             let latestPumpBattery = Observable.shared.pumpBatteryLevel.value
+            // The app keeps its last download while suspended; an old one says nothing about the battery now.
+            let latestRadioBattery = self.latestRadioBattery.flatMap { now - $0.downloadedAt <= 20 * 60 ? $0.level : nil }
             let recentCarbs: [CarbSample] = self.carbData.map { CarbSample(grams: $0.value, date: Date(timeIntervalSince1970: $0.date)) }
 
             let alarmData = AlarmData(
@@ -56,6 +58,7 @@ extension MainViewController {
                 latestBattery: latestBattery,
                 latestBatteryIsCharging: Observable.shared.deviceBatteryIsCharging.value,
                 latestPumpBattery: latestPumpBattery,
+                latestRadioBattery: latestRadioBattery,
                 batteryHistory: self.deviceBatteryData,
                 recentCarbs: recentCarbs,
                 dbSizePercentage: Observable.shared.dbSizePercentage.value

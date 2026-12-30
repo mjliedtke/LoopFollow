@@ -32,6 +32,7 @@ class AlarmManager {
             BatteryAgeCondition.self,
             PumpVolumeCondition.self,
             PumpBatteryCondition.self,
+            RadioBatteryCondition.self,
             IOBCondition.self,
             BatteryCondition.self,
             BatteryDropCondition.self,

@@ -22,6 +22,7 @@ enum AlarmType: String, CaseIterable, Codable {
     case batteryAge = "Pump Battery Age Alert"
     case pump = "Pump Insulin Alert"
     case pumpBattery = "Pump Battery Alert"
+    case radioBattery = "OrangeLink Battery Alert"
     case battery = "Low Battery"
     case batteryDrop = "Battery Drop"
     case recBolus = "Rec. Bolus"

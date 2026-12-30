@@ -16,7 +16,7 @@ extension AlarmType {
              .tempTargetEnd:
             return .minute
         case .battery, .batteryDrop, .sensorChange, .pumpChange, .cob, .iob,
-             .pump, .pumpBattery, .batteryAge:
+             .pump, .pumpBattery, .radioBattery, .batteryAge:
             return .hour
         case .temporary:
             return .none

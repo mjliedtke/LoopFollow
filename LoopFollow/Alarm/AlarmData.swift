@@ -27,6 +27,7 @@ struct AlarmData: Codable {
     let latestBattery: Double?
     let latestBatteryIsCharging: Bool?
     let latestPumpBattery: Double?
+    var latestRadioBattery: Double?
     let batteryHistory: [DataStructs.batteryStruct]
     let recentCarbs: [CarbSample]
     let dbSizePercentage: Double?
@@ -96,7 +97,7 @@ extension AlarmData {
         parts.append("boluses(\(recentBoluses.count))=" + entries(recentBoluses.filter { $0.date >= cutoff }.map { (fmt($0.units), $0.date) }))
         parts.append("carbs(\(recentCarbs.count))=" + entries(recentCarbs.filter { $0.date >= cutoff }.map { (fmt($0.grams), $0.date) }))
         parts.append("battery=" + series(batteryHistory.map { (fmt($0.batteryLevel), $0.timestamp) }))
-        parts.append("latestBattery=\(fmt(latestBattery)) charging=\(latestBatteryIsCharging.map { String($0) } ?? "nil") pumpBattery=\(fmt(latestPumpBattery))")
+        parts.append("latestBattery=\(fmt(latestBattery)) charging=\(latestBatteryIsCharging.map { String($0) } ?? "nil") pumpBattery=\(fmt(latestPumpBattery)) radioBattery=\(fmt(latestRadioBattery))")
         parts.append("IOB=\(fmt(IOB)) COB=\(fmt(COB)) recBolus=\(fmt(recBolus)) pumpVolume=\(fmt(latestPumpVolume)) dbSize=\(fmt(dbSizePercentage))")
         parts.append("lastLoop=\(time(lastLoopTime)) sage=\(time(sageInsertTime)) cage=\(time(pumpInsertTime)) bage=\(time(bageInsertTime))")
         parts.append("override=\(time(latestOverrideStart))-\(time(latestOverrideEnd)) activeOverrideEnd=\(time(activeOverrideEnd))")
