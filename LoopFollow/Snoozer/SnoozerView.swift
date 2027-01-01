@@ -184,7 +184,7 @@ struct SnoozerView: View {
         let nameH: CGFloat = (!isLandscape && showDisplayName.value) ? displayNameHeight : 0
         let maxHeights: [CGFloat] = [
             barShowing ? (isLandscape ? 210 : 200) : 240,
-            barShowing ? (isLandscape ? 72 : 90) : (isLandscape ? 80 : 110),
+            barShowing ? (isLandscape ? 72 : 105) : (isLandscape ? 80 : 130),
             barShowing ? (isLandscape ? 36 : 60) : (isLandscape ? 40 : 80),
         ]
         let fit: CGFloat = availableHeight.map {
@@ -217,12 +217,13 @@ struct SnoozerView: View {
             HStack(alignment: .firstTextBaseline, spacing: 20) {
                 // Only the symbol of the home screen's loop status: ↻, ⏀, X or ⚠️.
                 Text(loopStatusText.value.prefix(1))
-                    .font(.system(size: 50, weight: .bold))
+                    .font(.system(size: 60, weight: .bold))
                 Text(directionText.value)
-                    .font(.system(size: 90, weight: .black))
+                    .font(.system(size: 108, weight: .black))
                 Text(deltaText.value)
-                    .font(.system(size: 70).monospacedDigit())
+                    .font(.system(size: 90).monospacedDigit())
             }
+            .lineLimit(1)
             .minimumScaleFactor(minScale)
             .foregroundColor(.white)
             .frame(maxWidth: .infinity, maxHeight: dirMaxH)
