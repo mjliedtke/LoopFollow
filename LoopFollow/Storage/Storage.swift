@@ -148,6 +148,7 @@ class Storage {
     var showAbsorption = StorageValue<Bool>(key: "showAbsorption", defaultValue: true)
     var showDIALines = StorageValue<Bool>(key: "showDIAMarkers", defaultValue: true)
     var show30MinLine = StorageValue<Bool>(key: "show30MinLine", defaultValue: false)
+    var show65MinLine = StorageValue<Bool>(key: "show65MinLine", defaultValue: true)
     var show90MinLine = StorageValue<Bool>(key: "show90MinLine", defaultValue: false)
     var showMidnightLines = StorageValue<Bool>(key: "showMidnightMarkers", defaultValue: false)
     var showPriorDayTimeLines = StorageValue<Bool>(key: "showPriorDayTimeMarkers", defaultValue: false)

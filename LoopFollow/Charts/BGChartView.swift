@@ -304,6 +304,9 @@ private struct MainBGChart: View {
             historyForecastOverlay(viewportWidth: viewportWidth)
                 .allowsHitTesting(false)
 
+            peakLineOverlay(viewportWidth: viewportWidth, indicatorBottom: viewport.height)
+                .allowsHitTesting(false)
+
             selectionOverlay(viewportWidth: viewportWidth, indicatorBottom: viewport.height)
                 .allowsHitTesting(false)
 
@@ -1066,6 +1069,39 @@ private struct MainBGChart: View {
         let above = y - 14 - pillH / 2
         let fitsBelow = below + pillH / 2 <= plotFrame.maxY - 4
         return CGPoint(x: labelX, y: fitsBelow ? below : max(above, plotFrame.minY + pillH / 2 + 4))
+    }
+
+    /// Marks the insulin that is at its peak now, or was at the touched time: Loop's
+    /// Lyumjev curve peaks 65 minutes after a dose. In the shell so it can follow a touch.
+    @ViewBuilder
+    private func peakLineOverlay(viewportWidth: CGFloat, indicatorBottom: CGFloat) -> some View {
+        if model.show65Min, plotFrame.height > 0 {
+            // A tapped mark stays selected after the chart moves on; off screen it no longer counts.
+            let touched = (activeAnchor()?.date ?? selection).flatMap { date in
+                (0 ... viewportWidth).contains(xPosition(for: date, viewportWidth: viewportWidth)) ? date : nil
+            }
+            let peakX = xPosition(for: (touched ?? model.now).addingTimeInterval(-65 * 60), viewportWidth: viewportWidth)
+            // Stretches with the chart during a pinch.
+            let pinchX = (pinchAnchor?.anchorFraction ?? 0) * viewportWidth
+            let x = pinchX + (peakX - pinchX) * pinchScale
+            if x >= 0, x <= viewportWidth {
+                let lineBottom = model.historyPanes.isEmpty ? plotFrame.maxY : indicatorBottom
+                let color = Color(red: 0.92, green: 0.08, blue: 0.43)
+
+                Rectangle()
+                    .fill(color.opacity(0.8))
+                    .frame(width: 3, height: lineBottom - plotFrame.minY)
+                    .position(x: x, y: (plotFrame.minY + lineBottom) / 2)
+
+                Text("65 min")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundColor(.white)
+                    .padding(.horizontal, 7)
+                    .padding(.vertical, 3)
+                    .background(Capsule().fill(color))
+                    .position(x: x, y: plotFrame.minY + 42)
+            }
+        }
     }
 
     /// The forecast the loop made from the scrubbed BG reading, drawn in the

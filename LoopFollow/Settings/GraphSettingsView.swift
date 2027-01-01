@@ -10,6 +10,7 @@ struct GraphSettingsView: View {
     @ObservedObject private var showAbsorption = Storage.shared.showAbsorption
     @ObservedObject private var showDIALines = Storage.shared.showDIALines
     @ObservedObject private var show30MinLine = Storage.shared.show30MinLine
+    @ObservedObject private var show65MinLine = Storage.shared.show65MinLine
     @ObservedObject private var show90MinLine = Storage.shared.show90MinLine
     @ObservedObject private var showMidnightLines = Storage.shared.showMidnightLines
     @ObservedObject private var showPriorDayTimeLines = Storage.shared.showPriorDayTimeLines
@@ -49,6 +50,9 @@ struct GraphSettingsView: View {
 
                     Toggle("Show −30 min Line", isOn: $show30MinLine.value)
                         .onChange(of: show30MinLine.value) { _ in markDirty() }
+
+                    Toggle("Show −65 min Line", isOn: $show65MinLine.value)
+                        .onChange(of: show65MinLine.value) { _ in markDirty() }
 
                     Toggle("Show −90 min Line", isOn: $show90MinLine.value)
                         .onChange(of: show90MinLine.value) { _ in markDirty() }

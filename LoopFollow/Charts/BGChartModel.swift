@@ -191,6 +191,7 @@ final class BGChartModel: ObservableObject {
     @Published var showDots: Bool = true
     @Published var showDIA: Bool = true
     @Published var show30Min: Bool = false
+    @Published var show65Min: Bool = false
     @Published var show90Min: Bool = false
     @Published var showMidnight: Bool = false
     @Published var smallGraphTreatments: Bool = true
@@ -423,6 +424,7 @@ final class BGChartModel: ObservableObject {
         showDots = Storage.shared.showDots.value
         showDIA = Storage.shared.showDIALines.value
         show30Min = Storage.shared.show30MinLine.value
+        show65Min = Storage.shared.show65MinLine.value
         show90Min = Storage.shared.show90MinLine.value
         showMidnight = Storage.shared.showMidnightLines.value
         smallGraphTreatments = Storage.shared.smallGraphTreatments.value

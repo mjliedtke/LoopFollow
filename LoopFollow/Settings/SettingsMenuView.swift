@@ -184,6 +184,7 @@ enum SettingsRoute: Hashable, Identifiable {
                 SettingsLeaf("Display Lines"),
                 SettingsLeaf("Show DIA Lines", ["dia"]),
                 SettingsLeaf("Show −30 min Line", ["-30"]),
+                SettingsLeaf("Show −65 min Line", ["-65"]),
                 SettingsLeaf("Show −90 min Line", ["-90"]),
                 SettingsLeaf("Show Yesterday's BG", ["yesterday"]),
                 SettingsLeaf("Show Midnight Lines"),
