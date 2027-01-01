@@ -12,6 +12,7 @@ struct SnoozerView: View {
     @ObservedObject var bgTextColor = Observable.shared.bgTextColor
     @ObservedObject var directionText = Observable.shared.directionText
     @ObservedObject var deltaText = Observable.shared.deltaText
+    @ObservedObject var loopStatusText = Observable.shared.loopStatusText
     @ObservedObject var bgStale = Observable.shared.bgStale
     @ObservedObject var cgmSensorState = Observable.shared.cgmSensorState
     @ObservedObject var bg = Observable.shared.bg
@@ -163,15 +164,16 @@ struct SnoozerView: View {
 
     // MARK: - Columns
 
+    private let gridSlotsHeight: CGFloat = 112
     private let portraitEmojiMinHeight: CGFloat = 70
     private let portraitClockMinHeight: CGFloat = 80
     private let portraitClockBottomSpace: CGFloat = 16
     private let displayNameHeight: CGFloat = 60
 
-    /// Height the emoji and clock need below the left column in portrait.
+    /// Height the grid slots, emoji and clock need below the left column in portrait.
     private var portraitRightColumnMinHeight: CGFloat {
         let emoji = snoozerEmoji.value ? portraitEmojiMinHeight + 4 : 0
-        return emoji + portraitClockMinHeight + portraitClockBottomSpace + 8
+        return gridSlotsHeight + emoji + portraitClockMinHeight + portraitClockBottomSpace + 8
     }
 
     /// The left column's heights are scaled down together when `availableHeight`
@@ -183,7 +185,6 @@ struct SnoozerView: View {
         let maxHeights: [CGFloat] = [
             barShowing ? (isLandscape ? 210 : 200) : 240,
             barShowing ? (isLandscape ? 72 : 90) : (isLandscape ? 80 : 110),
-            barShowing ? (isLandscape ? 60 : 80) : (isLandscape ? 68 : 100),
             barShowing ? (isLandscape ? 36 : 60) : (isLandscape ? 40 : 80),
         ]
         let fit: CGFloat = availableHeight.map {
@@ -191,8 +192,7 @@ struct SnoozerView: View {
         } ?? 1
         let bigMaxH = maxHeights[0] * fit
         let dirMaxH = maxHeights[1] * fit
-        let deltaMaxH = maxHeights[2] * fit
-        let ageMaxH = maxHeights[3] * fit
+        let ageMaxH = maxHeights[2] * fit
         let minScale: CGFloat = isLandscape ? 0.5 : 0.3
 
         return VStack(spacing: 0) {
@@ -214,29 +214,18 @@ struct SnoozerView: View {
                 )
                 .frame(maxWidth: .infinity, maxHeight: bigMaxH)
 
-            if isLandscape {
-                HStack(alignment: .firstTextBaseline, spacing: 20) {
-                    Text(directionText.value)
-                        .font(.system(size: 90, weight: .black))
-                    Text(deltaText.value)
-                        .font(.system(size: 70).monospacedDigit())
-                }
-                .minimumScaleFactor(minScale)
-                .foregroundColor(.white)
-                .frame(maxWidth: .infinity, maxHeight: dirMaxH)
-            } else {
+            HStack(alignment: .firstTextBaseline, spacing: 20) {
+                // Only the symbol of the home screen's loop status: ↻, ⏀, X or ⚠️.
+                Text(loopStatusText.value.prefix(1))
+                    .font(.system(size: 50, weight: .bold))
                 Text(directionText.value)
-                    .font(.system(size: 160, weight: .black))
-                    .minimumScaleFactor(minScale)
-                    .foregroundColor(.white)
-                    .frame(maxWidth: .infinity, maxHeight: dirMaxH)
-
+                    .font(.system(size: 90, weight: .black))
                 Text(deltaText.value)
-                    .font(.system(size: 140).monospacedDigit())
-                    .minimumScaleFactor(minScale)
-                    .foregroundColor(.white)
-                    .frame(maxWidth: .infinity, maxHeight: deltaMaxH)
+                    .font(.system(size: 70).monospacedDigit())
             }
+            .minimumScaleFactor(minScale)
+            .foregroundColor(.white)
+            .frame(maxWidth: .infinity, maxHeight: dirMaxH)
 
             Text(minAgoText.value)
                 .font(.system(size: isLandscape ? 60 : 80).monospacedDigit())
@@ -268,6 +257,11 @@ struct SnoozerView: View {
                     .padding(.bottom, 8)
             }
 
+            if let infoManager = MainViewController.shared?.infoManager {
+                SnoozerGridSlots(infoManager: infoManager)
+                    .frame(height: gridSlotsHeight, alignment: .top)
+            }
+
             TimelineView(.periodic(from: .now, by: 1)) { context in
                 VStack(spacing: 4) {
                     if snoozerEmoji.value {
@@ -278,10 +272,10 @@ struct SnoozerView: View {
                     }
 
                     Text(context.date, format: Date.FormatStyle(date: .omitted, time: .shortened))
-                        .font(.system(size: isLandscape ? 70 : 100).monospacedDigit())
+                        .font(.system(size: 100).monospacedDigit())
                         .minimumScaleFactor(0.5)
                         .foregroundColor(.white)
-                        .frame(minHeight: isLandscape ? 78 : portraitClockMinHeight, maxHeight: isLandscape ? 78 : 100)
+                        .frame(minHeight: isLandscape ? 78 : portraitClockMinHeight, maxHeight: 112)
                 }
             }
             Spacer(minLength: isLandscape ? nil : portraitClockBottomSpace)
