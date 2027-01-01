@@ -55,6 +55,7 @@ extension MainViewController {
 
             Observable.shared.loopStatusText.value = "⚠️ Not Looping!"
             Observable.shared.loopStatusColor.value = .yellow
+            Observable.shared.pumpSuspended.value = false
             #if !targetEnvironment(macCatalyst)
                 LiveActivityManager.shared.refreshFromCurrentState(reason: "notLooping")
             #endif
@@ -127,6 +128,8 @@ extension MainViewController {
             Storage.shared.lastLoopTime.value = loopTime
         }
 
+        Observable.shared.pumpSuspended.value = (lastDeviceStatus?["pump"] as? [String: AnyObject])?["suspended"] as? Bool ?? false
+
         if let lastPumpRecord = lastDeviceStatus?["pump"] as? [String: AnyObject] {
             if let bolusIncrement = lastPumpRecord["bolusIncrement"] as? Double, bolusIncrement > 0 {
                 Storage.shared.bolusIncrement.value = HKQuantity(unit: .internationalUnit(), doubleValue: bolusIncrement)
@@ -165,7 +168,8 @@ extension MainViewController {
                     Storage.shared.lastPumpReservoirU.value = nil
                 case let .status(status):
                     latestPumpVolume = nil
-                    infoManager.updateInfoData(type: .pump, value: status)
+                    // Loop's "Insulin Suspended" wraps here and is too long for the Snoozer.
+                    infoManager.updateInfoData(type: .pump, value: Observable.shared.pumpSuspended.value ? "Suspended" : status)
                     Storage.shared.lastPumpReservoirU.value = nil
                 case .unknown:
                     // The row stays cleared, which the info table renders as an em dash.

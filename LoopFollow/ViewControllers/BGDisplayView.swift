@@ -16,6 +16,7 @@ struct BGDisplayView: View {
     @ObservedObject var predictionText = Observable.shared.predictionText
     @ObservedObject var predictionColor = Observable.shared.predictionColor
     @ObservedObject var isNotLooping = Observable.shared.isNotLooping
+    @ObservedObject var pumpSuspended = Observable.shared.pumpSuspended
     @ObservedObject var cgmSensorState = Observable.shared.cgmSensorState
     @ObservedObject var retro = RetroSelection.shared
 
@@ -84,8 +85,14 @@ struct BGDisplayView: View {
                     } else {
                         HStack {
                             Spacer()
-                            Text(loopStatusText.value)
-                                .foregroundColor(loopStatusColor.value)
+                            if pumpSuspended.value {
+                                Image(systemName: "pause.circle.fill")
+                                    .font(.system(size: 22, weight: .bold))
+                                    .foregroundColor(.yellow)
+                            } else {
+                                Text(loopStatusText.value)
+                                    .foregroundColor(loopStatusColor.value)
+                            }
                             Text(predictionText.value)
                                 .foregroundColor(predictionColor.value)
                             Spacer()

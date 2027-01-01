@@ -76,6 +76,8 @@ class Observable {
     var therapyProfiles = ObservableValue<TherapyProfileSet?>(default: nil)
 
     var isNotLooping = ObservableValue<Bool>(default: false)
+    /// Whether Loop's newest report says the pump is suspended; false once the reports stop.
+    var pumpSuspended = ObservableValue<Bool>(default: false)
 
     /// CGM state reported after the newest reading; nil while readings flow.
     var cgmSensorState = ObservableValue<CGMSensorState?>(default: nil)

@@ -13,6 +13,7 @@ struct SnoozerView: View {
     @ObservedObject var directionText = Observable.shared.directionText
     @ObservedObject var deltaText = Observable.shared.deltaText
     @ObservedObject var loopStatusText = Observable.shared.loopStatusText
+    @ObservedObject var pumpSuspended = Observable.shared.pumpSuspended
     @ObservedObject var bgStale = Observable.shared.bgStale
     @ObservedObject var cgmSensorState = Observable.shared.cgmSensorState
     @ObservedObject var bg = Observable.shared.bg
@@ -215,9 +216,17 @@ struct SnoozerView: View {
                 .frame(maxWidth: .infinity, maxHeight: bigMaxH)
 
             HStack(alignment: .firstTextBaseline, spacing: 20) {
-                // Only the symbol of the home screen's loop status: ↻, ⏀, X or ⚠️.
-                Text(loopStatusText.value.prefix(1))
-                    .font(.system(size: 60, weight: .bold))
+                // Only the symbol of the home screen's loop status: ↻, ⏀, X, ⚠️ or the pause sign.
+                Group {
+                    if pumpSuspended.value {
+                        Text(Image(systemName: "pause.circle.fill"))
+                            .baselineOffset(10)
+                            .foregroundColor(.yellow)
+                    } else {
+                        Text(loopStatusText.value.prefix(1))
+                    }
+                }
+                .font(.system(size: 60, weight: .bold))
                 Text(directionText.value)
                     .font(.system(size: 108, weight: .black))
                 Text(deltaText.value)
