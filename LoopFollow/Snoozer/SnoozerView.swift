@@ -275,7 +275,7 @@ struct SnoozerView: View {
                     Text(context.date, format: Date.FormatStyle(date: .omitted, time: .shortened))
                         .font(.system(size: 100).monospacedDigit())
                         .minimumScaleFactor(0.5)
-                        .foregroundColor(.white)
+                        .foregroundColor(.orange)
                         .frame(minHeight: isLandscape ? 78 : portraitClockMinHeight, maxHeight: 112)
                 }
             }
